@@ -574,6 +574,41 @@ button {
                 </div>
             </section>
 
+            
+<section class="page" id="depositRequired">
+    <div class="info-panel" style="
+        max-width:650px;
+        margin:60px auto;
+        padding:45px 25px;
+        text-align:center;
+        border:1px solid #263d2d;
+        border-radius:16px;
+        background:#151515;
+    ">
+        <div style="font-size:42px;color:#22C55E;margin-bottom:20px">
+            ◈
+        </div>
+
+        <h2 style="margin-bottom:15px">
+            Для работы пополните страховой депозит
+        </h2>
+
+        <p style="color:#999;line-height:1.6;margin-bottom:25px">
+            Для доступа к разделам FORTPAY необходимо выполнить
+            условия демонстрационного режима.
+        </p>
+
+        <span class="demo-label">ДЕМО-РЕЖИМ</span>
+
+        <br>
+
+        <button class="primary-btn"
+            onclick="openPage('home')">
+            На главную
+        </button>
+    </div>
+</section>
+
             <section class="page" id="deals">
                 <h2 class="section-title">Сделки</h2>
                 <span class="demo-label">ДЕМО-РЕЖИМ</span>
@@ -720,6 +755,7 @@ async function copyWallet() {
     }
 }
 
+
 function openPage(page) {
     document.querySelectorAll(".page").forEach(el => {
         el.classList.remove("active");
@@ -729,12 +765,17 @@ function openPage(page) {
         el.classList.remove("active");
     });
 
-    const selected = document.getElementById(page);
-    if (selected) selected.classList.add("active");
+    const target = page === "home" ? "home" : "depositRequired";
 
-    const nav = document.querySelector('.nav[data-page="' + page + '"]');
+    document.getElementById(target).classList.add("active");
+
+    const nav = document.querySelector(
+        '.nav[data-page="' + page + '"]'
+    );
+
     if (nav) nav.classList.add("active");
 }
+
 
 document.querySelectorAll(".nav").forEach(item => {
     item.addEventListener("click", () => {
