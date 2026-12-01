@@ -4,219 +4,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORTPAY — Авторизация</title>
+<title>FORTPAY — Кабинет</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
+    background: #101010;
+    color: #f5f5f5;
     font-family: Arial, sans-serif;
-    background: #171717;
-    color: white;
     min-height: 100vh;
-    transition: 0.3s;
 }
 
-header {
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.app {
+    display: none;
+    min-height: 100vh;
+}
+
+.topbar {
     height: 70px;
-    background: #101010;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 32px;
+    padding: 0 34px;
+    border-bottom: 1px solid #222;
+    background: #101010;
 }
 
 .logo {
-    font-size: 28px;
-    font-weight: bold;
+    font-size: 27px;
+    font-weight: 800;
     letter-spacing: -1px;
 }
 
 .logo span {
-    color: #16A34A;
+    color: #3985ff;
 }
 
-.theme-btn {
-    width: 40px;
-    height: 40px;
-    border: 1px solid #292929;
-    border-radius: 7px;
-    background: transparent;
-    color: white;
-    font-size: 21px;
-    cursor: pointer;
-}
-
-main {
+.profile {
     display: flex;
-    justify-content: center;
-    padding: 22px 20px;
+    align-items: center;
+    gap: 12px;
+    color: #ddd;
+    font-size: 14px;
 }
 
-.login {
-    width: 100%;
-    max-width: 412px;
-    margin-top: 0;
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #292929;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
 }
 
-h3 {
+.layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    padding: 20px 14px;
+    background: #111;
+    border-right: 1px solid #202020;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    color: #888;
+    cursor: pointer;
+    transition: .2s;
+    font-size: 14px;
+}
+
+.nav:hover,
+.nav.active {
+    color: #438aff;
+    background: #191f2a;
+}
+
+.nav-icon {
+    width: 20px;
     text-align: center;
-    font-size: 20px;
+    font-size: 18px;
+}
+
+.content {
+    flex: 1;
+    padding: 26px 30px;
+    min-width: 0;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
     margin-bottom: 24px;
 }
 
-label {
-    display: block;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-input {
-    width: 100%;
-    height: 38px;
-    padding: 10px;
-    margin-bottom: 16px;
-    background: #171717;
-    border: 1px solid #303030;
+.card {
+    background: #141414;
+    border: 1px solid #222;
     border-radius: 9px;
-    color: white;
-    outline: none;
-    font-size: 14px;
+    padding: 22px;
+    min-height: 130px;
+    box-shadow: 0 3px 8px #0005;
+    transition: .2s;
 }
 
-input:focus {
-    border-color: #16A34A;
+.action-card {
+    cursor: pointer;
 }
 
-.login-btn {
+.action-card:hover {
+    border-color: #397fff;
+    transform: translateY(-2px);
+}
+
+.card-icon {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.balance {
+    font-size: 31px;
+    margin-bottom: 5px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.muted {
+    color: #858585;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.two-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.three-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.info-panel {
+    background: #141414;
+    border: 1px solid #252525;
+    border-radius: 9px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.demo-label {
+    display: inline-block;
+    color: #76a8ff;
+    background: #19263b;
+    border: 1px solid #263d61;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.demo-notice {
+    color: #999;
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+.table {
     width: 100%;
-    height: 38px;
-    background: #15803D;
-    border: none;
-    border-radius: 8px;
-    color: white;
-    font-size: 14px;
-    cursor: pointer;
-    margin-top: 6px;
-}
-
-.login-btn:hover {
-    background: #166534;
-}
-
-.register {
-    text-align: center;
-    margin-top: 14px;
-    font-size: 14px;
-}
-
-.register a {
-    color: #16A34A;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.register a:hover {
-    color: #166534;
-    text-decoration: underline;
-}
-/* Светлая тема */
-
-body.light {
-    background: #f3f3f3;
-    color: #222;
-}
-
-body.light header {
-    background: white;
-}
-
-body.light input {
-    background: white;
-    color: #222;
-    border-color: #ccc;
-}
-
-body.light .theme-btn {
-    color: #222;
-    border-color: #ddd;
-}
-
-body.light .register a {
-    color: #16A34A;
-}
-
-.message {
-    text-align: center;
+    border-collapse: collapse;
     margin-top: 15px;
     font-size: 13px;
-    color: #82baff;
+}
+
+.table th,
+.table td {
+    text-align: left;
+    padding: 14px 10px;
+    border-bottom: 1px solid #292929;
+}
+
+.table th {
+    color: #888;
+    font-weight: normal;
+}
+
+.primary-btn {
+    background: #2878ed;
+    border: 0;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.primary-btn:hover {
+    background: #1765d6;
+}
+
+.auth {
+    max-width: 390px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.auth h2 {
+    margin-bottom: 12px;
+}
+
+.auth p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.auth a {
+    display: block;
+    text-decoration: none;
+    background: #2878ed;
+    color: white;
+    padding: 13px;
+    border-radius: 7px;
+}
+
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+}
+
+@media(max-width: 600px) {
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        border-right: 0;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav {
+        white-space: nowrap;
+        margin: 0 3px;
+        padding: 10px;
+    }
+
+    .content {
+        padding: 17px 12px;
+    }
+
+    .cards,
+    .two-cards,
+    .three-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .profile {
+        font-size: 11px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo"><span>FORT</span>PAY</div>
-    <button class="theme-btn" onclick="toggleTheme()">☼</button>
-</header>
-
-<main>
-    <div class="login">
-
-        <h3 id="title">Авторизация</h3>
-
-        <form id="authForm">
-
-            <label for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                placeholder=""
-                required
-            >
-
-            <label for="password">Пароль</label>
-            <input
-                type="password"
-                id="password"
-                placeholder=""
-                required
-            >
-
-            <button class="login-btn" type="submit">
-                Войти
-            </button>
-
-        </form>
-
-        <div class="register">
-    <span id="question">Нет аккаунта?</span>
-    <a href="/.netlify/functions/telegram-start" id="registerLink">
-        Зарегистрироваться через Telegram
+<div class="auth" id="auth">
+    <div class="logo">FORT<span>PAY</span></div>
+    <h2 style="margin-top:25px">Добро пожаловать</h2>
+    <p>Войдите через Telegram, чтобы открыть личный кабинет FORTPAY.</p>
+    <a href="/.netlify/functions/telegram-start">
+        Продолжить через Telegram
     </a>
 </div>
-        <div class="message" id="message"></div>
 
+<div class="app" id="app">
+
+    <header class="topbar">
+        <div class="logo">FORT<span>PAY</span></div>
+        <div class="profile">
+            <div class="avatar" id="avatar">U</div>
+            <span id="username">Пользователь</span>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <div class="nav active" data-page="home">
+                <span class="nav-icon">⌂</span> Главная
+            </div>
+
+            <div class="nav" data-page="deals">
+                <span class="nav-icon">⇄</span> Сделки
+            </div>
+
+            <div class="nav" data-page="payouts">
+                <span class="nav-icon">↗</span> Выплаты
+            </div>
+
+            <div class="nav" data-page="qr">
+                <span class="nav-icon">▦</span> QR Pay
+            </div>
+
+            <div class="nav" data-page="p2p">
+                <span class="nav-icon">⇆</span> P2P-трейдинг
+            </div>
+
+            <div class="nav" data-page="history">
+                <span class="nav-icon">☷</span> История
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <section class="page active" id="home">
+                <h3 class="section-title">Кошелёк</h3>
+
+                <div class="cards">
+                    <div class="card">
+                        <div class="balance">$0.00</div>
+                        <div class="muted">Общий баланс</div>
+                    </div>
+
+                    <div class="card action-card" onclick="showDemo('Пополнение кошелька')">
+                        <div class="card-icon">＋</div>
+                        <div class="card-title">Пополнить</div>
+                        <div class="muted">кошелёк</div>
+                    </div>
+
+                    <div class="card action-card" onclick="showDemo('Вывод средств')">
+                        <div class="card-icon">↓</div>
+                        <div class="card-title">Вывести</div>
+                        <div class="muted">средства</div>
+                    </div>
+
+                    <div class="card action-card" onclick="openPage('history')">
+                        <div class="card-icon">☷</div>
+                        <div class="card-title">История</div>
+                        <div class="muted">транзакций</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Операции</h3>
+
+                <div class="two-cards">
+                    <div class="card action-card" onclick="openPage('deals')">
+                        <div class="card-icon">⇄</div>
+                        <div class="card-title">Сделки</div>
+                        <div class="muted">Управление сделками</div>
+                    </div>
+
+                    <div class="card action-card" onclick="openPage('payouts')">
+                        <div class="card-icon">↗</div>
+                        <div class="card-title">Выплаты</div>
+                        <div class="muted">Управление выплатами</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Дополнительные возможности</h3>
+
+                <div class="three-cards">
+                    <div class="card action-card" onclick="openPage('qr')">
+                        <div class="card-icon">▦</div>
+                        <div class="card-title">QR Pay</div>
+                        <div class="muted">Оплата по QR-коду</div>
+                    </div>
+
+                    <div class="card action-card" onclick="openPage('p2p')">
+                        <div class="card-icon">⇆</div>
+                        <div class="card-title">P2P-трейдинг</div>
+                        <div class="muted">Демонстрационный раздел</div>
+                    </div>
+
+                    <div class="card action-card" onclick="openPage('history')">
+                        <div class="card-icon">☷</div>
+                        <div class="card-title">История операций</div>
+                        <div class="muted">Просмотр активности</div>
+                    </div>
+                </div>
+
+                <div class="demo-notice">
+                    DEMO VERSION — все балансы и операции демонстрационные.
+                </div>
+            </section>
+
+            <section class="page" id="deals">
+                <h2 class="section-title">Сделки</h2>
+                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <div class="info-panel">
+                    <h3>Управление сделками</h3>
+                    <p class="muted" style="margin-top:10px">
+                        Здесь будут отображаться ваши сделки.
+                    </p>
+                    <button class="primary-btn" onclick="showDemo('Создание сделки')">
+                        Создать сделку
+                    </button>
+                </div>
+            </section>
+
+            <section class="page" id="payouts">
+                <h2 class="section-title">Выплаты</h2>
+                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <div class="info-panel">
+                    <h3>Управление выплатами</h3>
+                    <p class="muted" style="margin-top:10px">
+                        Здесь будут отображаться ваши выплаты.
+                    </p>
+                    <button class="primary-btn" onclick="showDemo('Создание выплаты')">
+                        Создать выплату
+                    </button>
+                </div>
+            </section>
+
+            <section class="page" id="qr">
+                <h2 class="section-title">QR Pay</h2>
+                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <div class="info-panel">
+                    <h3>Оплата по QR-коду</h3>
+                    <p class="muted" style="margin-top:10px">
+                        Демонстрационный раздел QR Pay.
+                    </p>
+                    <button class="primary-btn" onclick="showDemo('QR Pay')">
+                        Продолжить
+                    </button>
+                </div>
+            </section>
+
+            <section class="page" id="p2p">
+                <h2 class="section-title">P2P-трейдинг</h2>
+                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <div class="info-panel">
+                    <h3>Обмен USDT</h3>
+                    <p class="muted" style="margin-top:10px">
+                        Здесь будет список демонстрационных предложений.
+                    </p>
+                    <button class="primary-btn" onclick="showDemo('P2P-трейдинг')">
+                        Посмотреть предложения
+                    </button>
+                </div>
+            </section>
+
+            <section class="page" id="history">
+                <h2 class="section-title">История транзакций</h2>
+                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <div class="info-panel">
+                    <p class="muted">Операций пока нет.</p>
+                </div>
+            </section>
+
+        </main>
     </div>
-</main>
-
+</div>
 
 <script>
-function toggleTheme() {
-    document.body.classList.toggle("light");
+function openPage(page) {
+    document.querySelectorAll(".page").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    const selected = document.getElementById(page);
+    if (selected) selected.classList.add("active");
+
+    const nav = document.querySelector('.nav[data-page="' + page + '"]');
+    if (nav) nav.classList.add("active");
+}
+
+document.querySelectorAll(".nav").forEach(item => {
+    item.addEventListener("click", () => {
+        openPage(item.dataset.page);
+    });
+});
+
+function showDemo(name) {
+    alert(name + "\n\nДемонстрационный режим. Реальные операции не выполняются.");
 }
 
 async function checkTelegramLogin() {
     try {
         const response = await fetch(
             "/.netlify/functions/telegram-session",
-            { credentials: "same-origin", cache: "no-store" }
+            {
+                credentials: "same-origin",
+                cache: "no-store"
+            }
         );
 
         if (!response.ok) return;
@@ -225,37 +561,25 @@ async function checkTelegramLogin() {
 
         if (!data.loggedIn || !data.user) return;
 
-        document.getElementById("title").textContent =
-            "Добро пожаловать!";
+        document.getElementById("auth").style.display = "none";
+        document.getElementById("app").style.display = "block";
 
-        document.getElementById("authForm").hidden = true;
-        document.querySelector(".register").hidden = true;
+        const user = data.user;
+        const name = user.name || user.username || "Пользователь";
 
-        const profile = document.createElement("div");
-        profile.className = "profile";
+        document.getElementById("username").textContent =
+            user.username ? "@" + user.username : name;
 
-        const heading = document.createElement("h3");
-        heading.textContent = data.user.name || "Пользователь Telegram";
-        profile.appendChild(heading);
-
-        if (data.user.username) {
-            const username = document.createElement("p");
-            username.textContent = "@" + data.user.username;
-            profile.appendChild(username);
-        }
-
-        const message = document.getElementById("message");
-        message.textContent = "";
-        message.appendChild(profile);
+        document.getElementById("avatar").textContent =
+            name.charAt(0).toUpperCase();
 
     } catch (error) {
-        console.error("Не удалось проверить вход:", error);
+        console.error("Ошибка проверки Telegram:", error);
     }
 }
 
 checkTelegramLogin();
 </script>
-
 
 </body>
 </html>
