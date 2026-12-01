@@ -353,18 +353,38 @@ button {
     font-size: 14px;
 }
 
+
 .modal button {
     width: 100%;
-    background: #16A34A;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    padding: 12px;
-    margin-top: 10px;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    color: #ffffff;
+    border: 1px solid #22C55E;
+    border-radius: 9px;
+    padding: 13px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.18);
 }
 
-.modal-close {
+.modal button:hover {
+    background: linear-gradient(135deg, #22C55E, #166534);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+}
+
+.modal .modal-close {
+    background: #252525 !important;
+    border: 1px solid #444;
+    color: #ccc;
+    box-shadow: none;
+}
+
+.modal .modal-close:hover {
     background: #333 !important;
+    color: #fff;
 }
 
 .modal {
