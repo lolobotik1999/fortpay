@@ -206,39 +206,56 @@ body.light .register a {
     </div>
 </main>
 
-<script>
-let isRegister = false;
 
+<script>
 function toggleTheme() {
     document.body.classList.toggle("light");
 }
 
-function toggleRegister() {
-    isRegister = !isRegister;
+async function checkTelegramLogin() {
+    try {
+        const response = await fetch(
+            "/.netlify/functions/telegram-session",
+            { credentials: "same-origin", cache: "no-store" }
+        );
 
-    document.getElementById("title").textContent =
-        isRegister ? "Регистрация" : "Авторизация";
+        if (!response.ok) return;
 
-    document.getElementById("question").textContent =
-        isRegister ? "Уже есть аккаунт?" : "Нет аккаунта?";
+        const data = await response.json();
 
-    document.getElementById("registerLink").textContent =
-        isRegister ? "Войти" : "Зарегистрироваться";
+        if (!data.loggedIn || !data.user) return;
 
-    document.querySelector(".login-btn").textContent =
-        isRegister ? "Зарегистрироваться" : "Войти";
+        document.getElementById("title").textContent =
+            "Добро пожаловать!";
 
-    document.getElementById("message").textContent = "";
+        document.getElementById("authForm").hidden = true;
+        document.querySelector(".register").hidden = true;
+
+        const profile = document.createElement("div");
+        profile.className = "profile";
+
+        const heading = document.createElement("h3");
+        heading.textContent = data.user.name || "Пользователь Telegram";
+        profile.appendChild(heading);
+
+        if (data.user.username) {
+            const username = document.createElement("p");
+            username.textContent = "@" + data.user.username;
+            profile.appendChild(username);
+        }
+
+        const message = document.getElementById("message");
+        message.textContent = "";
+        message.appendChild(profile);
+
+    } catch (error) {
+        console.error("Не удалось проверить вход:", error);
+    }
 }
 
-document.getElementById("authForm").addEventListener("submit",
-function(event) {
-    event.preventDefault();
-
-    document.getElementById("message").textContent =
-        "Демонстрационная страница: авторизация пока не подключена.";
-});
+checkTelegramLogin();
 </script>
+
 
 </body>
 </html>
