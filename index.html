@@ -323,7 +323,48 @@ button {
 
     .profile {
         font-size: 11px;
-    }
+    }.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 400px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.modal-address {
+    background: #222;
+    padding: 14px;
+    border-radius: 8px;
+    word-break: break-all;
+    color: #4ade80;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.modal button {
+    width: 100%;
+    background: #16A34A;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+.modal-close {
+    background: #333 !important;
 }
 </style>
 </head>
