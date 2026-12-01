@@ -429,7 +429,7 @@ button {
                         <div class="muted">Общий баланс</div>
                     </div>
 
-                    <div class="card action-card" onclick="showDemo('Пополнение кошелька')">
+                    <div class="card action-card" onclick="openDeposit()">
                         <div class="card-icon">＋</div>
                         <div class="card-title">Пополнить</div>
                         <div class="muted">кошелёк</div>
@@ -558,8 +558,60 @@ button {
         </main>
     </div>
 </div>
+<div class="modal" id="depositModal">
+    <div class="modal-box">
+        <h3>Пополнение кошелька</h3>
 
+        <p style="color:#aaa;margin-top:15px">
+            Сеть перевода
+        </p>
+
+        <h3 style="color:#4ade80;margin-top:6px">
+            USDT TRC20
+        </h3>
+
+        <p style="color:#aaa;margin-top:18px">
+            Адрес кошелька
+        </p>
+
+        <div class="modal-address" id="walletAddress">
+            TH6M7PSsi2VpBHUChdnmqbrrTTE2rcXcgb
+        </div>
+
+        <button onclick="copyWallet()">
+            Скопировать адрес
+        </button>
+
+        <button class="modal-close" onclick="closeDeposit()">
+            Закрыть
+        </button>
+
+        <p style="color:#888;font-size:11px;margin-top:15px">
+            Отправляйте только USDT через сеть TRC20.
+        </p>
+    </div>
+</div>
 <script>
+
+function openDeposit() {
+    document.getElementById("depositModal").style.display = "flex";
+}
+
+function closeDeposit() {
+    document.getElementById("depositModal").style.display = "none";
+}
+
+async function copyWallet() {
+    const address = "TH6M7PSsi2VpBHUChdnmqbrrTTE2rcXcgb";
+
+    try {
+        await navigator.clipboard.writeText(address);
+        alert("Адрес кошелька скопирован!");
+    } catch {
+        alert("Не удалось скопировать адрес. Скопируйте его вручную.");
+    }
+}
+
 function openPage(page) {
     document.querySelectorAll(".page").forEach(el => {
         el.classList.remove("active");
