@@ -738,7 +738,11 @@ function openPage(page) {
 
 document.querySelectorAll(".nav").forEach(item => {
     item.addEventListener("click", () => {
-        openPage(item.dataset.page);
+        if (item.dataset.page === "home") {
+            openPage("home");
+        } else {
+            openDeposit();
+        }
     });
 });
 
