@@ -161,8 +161,10 @@ export async function onRequestGet({ request, env, waitUntil }) {
       "tg_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
 
     // Send notification in the background without delaying login.
-    if (TELEGRAM_BOT_TOKEN && ADMIN_TELEGRAM_ID) {
-      const notification = (async () => {
+console.log("NOTIFICATION BLOCK REACHED");
+
+if (TELEGRAM_BOT_TOKEN && ADMIN_TELEGRAM_ID) {
+  console.log("BOTH VARIABLES FOUND");      const notification = (async () => {
         const message = [
           "🟢 Вход через Telegram — FORTPAY",
           "",
