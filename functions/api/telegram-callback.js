@@ -194,10 +194,12 @@ if (!env.TELEGRAM_BOT_TOKEN || !env.ADMIN_TELEGRAM_ID) {
     const result = await response.json();
 
     if (!response.ok || !result.ok) {
-      console.error("FORTPAY SEND ERROR", JSON.stringify(result));
-    } else {
-      console.log("FORTPAY SEND SUCCESS", result.result.message_id);
-    }
+  headers.set("X-Fortpay-Telegram", "ERROR");
+  console.error("FORTPAY SEND ERROR", JSON.stringify(result));
+} else {
+  headers.set("X-Fortpay-Telegram", "SENT");
+  console.log("FORTPAY SEND SUCCESS", result.result.message_id);
+}
   } catch (error) {
     console.error("FORTPAY SEND EXCEPTION", String(error));
   }
