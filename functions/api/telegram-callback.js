@@ -152,36 +152,47 @@ export async function onRequestGet({ request, env }) {
       `fortpay_session=${payload}.${signature}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800`);
     headers.append("Set-Cookie",
       "tg_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
-        // Уведомление администратору о новой регистрации
-    if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_TELEGRAM_ID) {
-      const text = [
-        "🟢 Новая регистрация FORTPAY",
-        "",
-        `Имя: ${session.name || "Не указано"}`,
-        `Username: ${session.username ? "@" + session.username : "Не указан"}`,
-        `Telegram ID: ${session.id}`,
-        `Дата: ${new Date().toLocaleString("ru-RU", {
-          timeZone: "Europe/Riga"
-        })}`
-      ].join("\n");
+// Уведомление администратору о входе через Telegram
+if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_TELEGRAM_ID) {
+  const text = [
+    "🟢 Новая регистрация / вход FORTPAY",
+    "",
+    `Имя: ${session.name || "Не указано"}`,
+    `Username: ${session.username ? "@" + session.username : "Не указан"}`,
+    `Telegram ID: ${session.id}`,
+    `Дата: ${new Date().toLocaleString("ru-RU", {
+      timeZone: "Europe/Riga"
+    })}`
+  ].join("\n");
 
-      try {
-        await fetch(
-          `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: env.ADMIN_TELEGRAM_ID,
-              text
-            })
-          }
-        );
-      } catch (error) {
-        // Ошибка уведомления не должна мешать входу пользователя
+  try {
+    const tgResponse = await fetch(
+      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chat_id: env.ADMIN_TELEGRAM_ID,
+          text
+        })
       }
-    }
+    );
 
+    const result = await tgResponse.json();
+
+    if (!tgResponse.ok || !result.ok) {
+      console.error("Telegram notification error:", result);
+    } else {
+      console.log("Telegram notification sent successfully");
+    }
+  } catch (error) {
+    console.error("Telegram notification request failed:", error);
+  }
+} else {
+  console.error("Missing TELEGRAM_BOT_TOKEN or ADMIN_TELEGRAM_ID");
+}
     return new Response(null, { status: 302, headers });
   } catch {
     return fail("Login could not be completed", 500);
