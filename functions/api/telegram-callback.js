@@ -154,6 +154,9 @@ export async function onRequestGet({ request, env }) {
       "tg_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
 // Уведомление администратору о входе через Telegram
 if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_TELEGRAM_ID) {
+  console.log("BOT TOKEN EXISTS:", Boolean(env.TELEGRAM_BOT_TOKEN));
+console.log("ADMIN ID EXISTS:", Boolean(env.ADMIN_TELEGRAM_ID));
+console.log("ADMIN ID:", env.ADMIN_TELEGRAM_ID || "MISSING");
   const text = [
     "🟢 Новая регистрация / вход FORTPAY",
     "",
