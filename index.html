@@ -494,7 +494,7 @@ button {
     <div class="logo">FORT<span>PAY</span></div>
     <h2 style="margin-top:25px">Добро пожаловать</h2>
     <p>Войдите через Telegram, чтобы открыть личный кабинет FORTPAY.</p>
-    <a href="/.netlify/functions/telegram-start">
+    <a href="/api/telegram-start">
         Продолжить через Telegram
     </a>
 </div>
@@ -1089,7 +1089,7 @@ function showDemo(name) {
 async function checkTelegramLogin() {
     try {
         const response = await fetch(
-            "/.netlify/functions/telegram-session",
+            "/api/telegram-session",
             {
                 credentials: "same-origin",
                 cache: "no-store"
