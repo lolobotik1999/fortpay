@@ -32,7 +32,8 @@ async function sign(payload, secret) {
   return encodeBase64Url(new Uint8Array(signature));
 }
 
-export async function onRequestGet({ request, env, waitUntil }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
   const fail = (message, status = 400) =>
     new Response(message, { status });
 
@@ -160,57 +161,47 @@ export async function onRequestGet({ request, env, waitUntil }) {
     headers.append("Set-Cookie",
       "tg_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
 
-    // Send notification in the background without delaying login.
-console.log("CALLBACK FUNCTION STARTED");
-    console.log("NOTIFICATION BLOCK REACHED");
+// FORTPAY: отправляем уведомление до перенаправления
+if (!env.TELEGRAM_BOT_TOKEN || !env.ADMIN_TELEGRAM_ID) {
+  console.error("FORTPAY: missing Telegram environment variables");
+} else {
+  try {
+    const message = [
+      "🟢 Новая авторизация FORTPAY",
+      "",
+      `Имя: ${session.name || "Не указано"}`,
+      `Username: ${session.username ? "@" + session.username : "Не указан"}`,
+      `Telegram ID: ${session.id}`,
+      `Дата: ${new Date().toLocaleString("ru-RU", {
+        timeZone: "Europe/Riga"
+      })}`
+    ].join("\n");
 
-if (TELEGRAM_BOT_TOKEN && ADMIN_TELEGRAM_ID) {
-  console.log("BOTH VARIABLES FOUND");      const notification = (async () => {
-        const message = [
-          "🟢 Вход через Telegram — FORTPAY",
-          "",
-          `Имя: ${session.name || "Не указано"}`,
-          `Username: ${session.username ? "@" + session.username : "Не указан"}`,
-          `Telegram ID: ${session.id}`,
-          `Дата: ${new Date().toLocaleString("ru-RU", {
-            timeZone: "Europe/Riga"
-          })}`
-        ].join("\n");
-
-        const response = await fetch(
-          `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: ADMIN_TELEGRAM_ID,
-              text: message
-            })
-          }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok || !result.ok) {
-          console.error("FORTPAY_TELEGRAM_ERROR", JSON.stringify(result));
-        } else {
-          console.log("FORTPAY_TELEGRAM_SENT", result.result.message_id);
-        }
-      })().catch(error => {
-        console.error("FORTPAY_TELEGRAM_EXCEPTION", String(error));
-      });
-
-      if (typeof waitUntil === "function") {
-        waitUntil(notification);
-      } else {
-        await notification;
+    const response = await fetch(
+      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          chat_id: String(env.ADMIN_TELEGRAM_ID).trim(),
+          text: message
+        })
       }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      console.error("FORTPAY SEND ERROR", JSON.stringify(result));
     } else {
-      console.error("FORTPAY_TELEGRAM_ENV_MISSING", {
-        hasToken: Boolean(TELEGRAM_BOT_TOKEN),
-        hasAdminId: Boolean(ADMIN_TELEGRAM_ID)
-      });
+      console.log("FORTPAY SEND SUCCESS", result.result.message_id);
     }
+  } catch (error) {
+    console.error("FORTPAY SEND EXCEPTION", String(error));
+  }
+}
 
     return new Response(null, { status: 302, headers });
   } catch (error) {
