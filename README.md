@@ -1,1 +1,2 @@
 # fortpay
+Cloudflare redeploy
