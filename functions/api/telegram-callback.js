@@ -189,6 +189,17 @@ console.log("ADMIN ID:", env.ADMIN_TELEGRAM_ID || "MISSING");
       console.error("Telegram notification error:", result);
     } else {
       console.log("Telegram notification sent successfully");
+      await fetch(
+  `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      chat_id: env.ADMIN_TELEGRAM_ID,
+      text: "🧪 FORTPAY: функция авторизации дошла до отправки уведомления"
+    })
+  }
+);
     }
   } catch (error) {
     console.error("Telegram notification request failed:", error);
