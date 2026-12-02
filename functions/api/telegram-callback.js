@@ -1,3 +1,4 @@
+
 function decodeBase64Url(value) {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
@@ -31,13 +32,19 @@ async function sign(payload, secret) {
   return encodeBase64Url(new Uint8Array(signature));
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env, waitUntil }) {
   const fail = (message, status = 400) =>
     new Response(message, { status });
 
   try {
-    const { TELEGRAM_CLIENT_ID, TELEGRAM_CLIENT_SECRET,
-      TELEGRAM_REDIRECT_URI, SESSION_SECRET } = env;
+    const {
+      TELEGRAM_CLIENT_ID,
+      TELEGRAM_CLIENT_SECRET,
+      TELEGRAM_REDIRECT_URI,
+      SESSION_SECRET,
+      TELEGRAM_BOT_TOKEN,
+      ADMIN_TELEGRAM_ID
+    } = env;
 
     if (!TELEGRAM_CLIENT_ID || !TELEGRAM_CLIENT_SECRET ||
         !TELEGRAM_REDIRECT_URI || !SESSION_SECRET) {
@@ -152,63 +159,59 @@ export async function onRequestGet({ request, env }) {
       `fortpay_session=${payload}.${signature}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800`);
     headers.append("Set-Cookie",
       "tg_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0");
-// Уведомление администратору о входе через Telegram
-if (env.TELEGRAM_BOT_TOKEN && env.ADMIN_TELEGRAM_ID) {
-  console.log("BOT TOKEN EXISTS:", Boolean(env.TELEGRAM_BOT_TOKEN));
-console.log("ADMIN ID EXISTS:", Boolean(env.ADMIN_TELEGRAM_ID));
-console.log("ADMIN ID:", env.ADMIN_TELEGRAM_ID || "MISSING");
-  const text = [
-    "🟢 Новая регистрация / вход FORTPAY",
-    "",
-    `Имя: ${session.name || "Не указано"}`,
-    `Username: ${session.username ? "@" + session.username : "Не указан"}`,
-    `Telegram ID: ${session.id}`,
-    `Дата: ${new Date().toLocaleString("ru-RU", {
-      timeZone: "Europe/Riga"
-    })}`
-  ].join("\n");
 
-  try {
-    const tgResponse = await fetch(
-      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          chat_id: env.ADMIN_TELEGRAM_ID,
-          text
-        })
+    // Send notification in the background without delaying login.
+    if (TELEGRAM_BOT_TOKEN && ADMIN_TELEGRAM_ID) {
+      const notification = (async () => {
+        const message = [
+          "🟢 Вход через Telegram — FORTPAY",
+          "",
+          `Имя: ${session.name || "Не указано"}`,
+          `Username: ${session.username ? "@" + session.username : "Не указан"}`,
+          `Telegram ID: ${session.id}`,
+          `Дата: ${new Date().toLocaleString("ru-RU", {
+            timeZone: "Europe/Riga"
+          })}`
+        ].join("\n");
+
+        const response = await fetch(
+          `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: ADMIN_TELEGRAM_ID,
+              text: message
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+          console.error("FORTPAY_TELEGRAM_ERROR", JSON.stringify(result));
+        } else {
+          console.log("FORTPAY_TELEGRAM_SENT", result.result.message_id);
+        }
+      })().catch(error => {
+        console.error("FORTPAY_TELEGRAM_EXCEPTION", String(error));
+      });
+
+      if (typeof waitUntil === "function") {
+        waitUntil(notification);
+      } else {
+        await notification;
       }
-    );
-
-    const result = await tgResponse.json();
-
-    if (!tgResponse.ok || !result.ok) {
-      console.error("Telegram notification error:", result);
     } else {
-      console.log("Telegram notification sent successfully");
-      await fetch(
-  `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-  {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      chat_id: env.ADMIN_TELEGRAM_ID,
-      text: "🧪 FORTPAY: функция авторизации дошла до отправки уведомления"
-    })
-  }
-);
+      console.error("FORTPAY_TELEGRAM_ENV_MISSING", {
+        hasToken: Boolean(TELEGRAM_BOT_TOKEN),
+        hasAdminId: Boolean(ADMIN_TELEGRAM_ID)
+      });
     }
-  } catch (error) {
-    console.error("Telegram notification request failed:", error);
-  }
-} else {
-  console.error("Missing TELEGRAM_BOT_TOKEN or ADMIN_TELEGRAM_ID");
-}
+
     return new Response(null, { status: 302, headers });
-  } catch {
+  } catch (error) {
+    console.error("FORTPAY_CALLBACK_ERROR", String(error));
     return fail("Login could not be completed", 500);
   }
 }
