@@ -448,8 +448,44 @@ button {
 .modal-close {
     background: #333 !important;
 }
+.period-btn {
+    width: 110px;
+    height: 42px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #181818;
+    color: #aaa;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    padding: 0;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+    margin: 0;
+    vertical-align: middle;
+    transition: all .2s ease;
+}
 
+.period-btn:hover {
+    background: #202820;
+    color: #22C55E;
+    border-color: #22C55E;
+}
+
+.period-btn.active-period {
+    background: #15803D;
+    color: #fff;
+    border-color: #15803D;
+}
+  {
+    font-family: 'Montserrat', sans-serif;
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -479,6 +515,9 @@ button {
             <div class="nav active" data-page="home">
                 <span class="nav-icon">⌂</span> Главная
             </div>
+		<div class="nav" data-page="analytics">
+    		<span class="nav-icon">▥</span> Аналитика
+		</div>
 
             <div class="nav" data-page="deals">
                 <span class="nav-icon">⇄</span> Сделки
@@ -499,6 +538,9 @@ button {
             <div class="nav" data-page="history">
                 <span class="nav-icon">☷</span> История
             </div>
+		<div class="nav" data-page="referrals">
+   		 <span class="nav-icon">♧</span> Рефералы
+		</div>
         </aside>
 
         <main class="content">
@@ -518,7 +560,7 @@ button {
                         <div class="muted">кошелёк</div>
                     </div>
 
-                    <div class="card action-card" onclick="showDemo('Вывод средств')">
+                    <div class="card action-card" onclick="openWithdraw()">
                         <div class="card-icon">↓</div>
                         <div class="card-title">Вывести</div>
                         <div class="muted">средства</div>
@@ -569,9 +611,7 @@ button {
                     </div>
                 </div>
 
-                <div class="demo-notice">
-                    DEMO VERSION — все балансы и операции демонстрационные.
-                </div>
+               
             </section>
 
             
@@ -594,11 +634,10 @@ button {
         </h2>
 
         <p style="color:#999;line-height:1.6;margin-bottom:25px">
-            Для доступа к разделам FORTPAY необходимо выполнить
-            условия демонстрационного режима.
+            После пополнения страхового депозита - обратитесь к менеджеру.
         </p>
 
-        <span class="demo-label">ДЕМО-РЕЖИМ</span>
+        <span class="demo-label">@fortpay_support</span>
 
         <br>
 
@@ -608,10 +647,197 @@ button {
         </button>
     </div>
 </section>
+<section class="page" id="referrals" style="width:100%;">
 
+    <div style="width:100%;padding:30px;box-sizing:border-box;">
+
+        <h1 style="font-size:30px;margin-bottom:8px;">
+            Реферальная программа
+        </h1>
+
+        <p style="color:#999;margin-bottom:30px;">
+            Приглашай трейдеров на FORTPAY и получай бонусы.
+        </p>
+
+        <div style="
+            width:100%;
+            box-sizing:border-box;
+            background:#151515;
+            border:1px solid #263d2d;
+            border-radius:14px;
+            padding:25px;
+            margin-bottom:25px;
+        ">
+            <h3>Твоя реферальная ссылка</h3>
+
+            <div style="display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin-top:15px;">
+                <input
+                    id="referralLink"
+                    type="text"
+                    value="Для получения реферальной ссылки обратитесь в поддержку"
+                    readonly
+                    style="flex:1;min-width:200px;padding:14px;background:#222;color:white;border:1px solid #333;border-radius:8px;"
+                >
+
+                <button class="primary-btn"
+    			onclick="copyReferralLink()"
+    			style="height:54px;min-width:185px;align-self:stretch;margin:0;box-sizing:border-box;">
+    			Скопировать ссылку
+		</button>
+            </div>
+        </div>
+
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin-bottom:25px;
+        ">
+            <div class="card">
+                <p style="color:#999;">Приглашено пользователей</p>
+                <h2 style="font-size:32px;">0</h2>
+            </div>
+
+            <div class="card">
+                <p style="color:#999;">Начислено бонусов</p>
+                <h2 style="font-size:32px;">$0.00</h2>
+            </div>
+        </div>
+
+        <div style="
+            width:100%;
+            box-sizing:border-box;
+            background:#151515;
+            border:1px solid #263d2d;
+            border-radius:14px;
+            padding:25px;
+        ">
+            <h3>Как это работает?</h3>
+            <p style="color:#aaa;margin-top:15px;">1. Скопируй свою реферальную ссылку.</p>
+            <p style="color:#aaa;margin-top:12px;">2. Поделись ей с друзьями и трейдерами.</p>
+            <p style="color:#aaa;margin-top:12px;">3. Получай 1% от оборота приглашенного реферала.</p>
+
+          
+        </div>
+
+    </div>
+</section>
+<section class="page" id="analytics">
+
+    <div style="width:100%;padding:30px;box-sizing:border-box;">
+
+        <h1 style="font-size:28px;margin-bottom:25px;">
+            Аналитика
+        </h1>
+
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+            <button class="primary-btn">USDT to Fiat</button>
+            <button class="primary-btn" style="background:#222;">Fiat to USDT</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:20px;">
+
+            <div class="card">
+                <p style="color:#999;">Выручка</p>
+                <h2>$0.00</h2>
+            </div>
+
+            <div class="card">
+                <p style="color:#999;">Сумма платежей</p>
+                <h2>$0.00</h2>
+            </div>
+
+            <div class="card">
+                <p style="color:#999;">Средний чек</p>
+                <h2>$0.00</h2>
+            </div>
+
+            <div class="card">
+                <p style="color:#999;">Количество сделок</p>
+                <h2>0</h2>
+            </div>
+
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+            <div class="card" style="margin-bottom:20px;">
+
+    <h3 style="margin-bottom:20px;">Ваш доход</h3>
+
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+        <button class="primary-btn period-btn" onclick="changePeriod('24h',this)">24 часа</button>
+        <button class="period-btn" onclick="changePeriod('7d',this)">7 дней</button>
+        <button class="period-btn" onclick="changePeriod('30d',this)">30 дней</button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+        <strong id="chartTotal" style="font-size:22px;">$12,450</strong>
+    </div>
+
+    
+<div id="chartWrap" style="height:435px;width:90%;max-width:1100px;margin:20px auto;position:relative;border:1px solid #292929;border-radius:12px;padding:12px;box-sizing:border-box;background:#111;">
+
+  <svg id="tradeChart" viewBox="0 0 680 260" preserveAspectRatio="none"
+       style="width:100%;height:100%;overflow:visible;">
+
+    <defs>
+      <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#22C55E" stop-opacity=".3"/>
+        <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <g stroke="#292929" stroke-dasharray="4 5">
+      <line x1="65" y1="20" x2="650" y2="20"/>
+      <line x1="65" y1="75" x2="650" y2="75"/>
+      <line x1="65" y1="130" x2="650" y2="130"/>
+      <line x1="65" y1="185" x2="650" y2="185"/>
+    </g>
+
+    <g fill="#777" font-size="12" text-anchor="end">
+  	<text id="axisTop" x="55" y="24">$12,000</text>
+  	<text id="axisMid1" x="55" y="79">$8,000</text>
+  	<text id="axisMid2" x="55" y="134">$4,000</text>
+  	<text id="axisBottom" x="55" y="189">$0</text>
+	</g>
+    </g>
+
+    <g fill="#777" font-size="12" text-anchor="middle">
+      <text x="65" y="225">Начало</text>
+      <text x="260" y="225">25%</text>
+      <text x="455" y="225">50%</text>
+      <text x="650" y="225">Сейчас</text>
+    </g>
+
+    <path id="chartArea" fill="url(#chartGradient)"/>
+    <polyline id="chartLine" fill="none" stroke="#22C55E"
+      stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <line id="chartHoverLine" x1="65" y1="15" x2="65" y2="205"
+      stroke="#22C55E" stroke-dasharray="4 4" opacity="0"/>
+
+    <circle id="chartHoverDot" cx="65" cy="0" r="3"
+      fill="#22C55E" stroke="#fff" stroke-width="1.5" opacity="0"/>
+
+    <rect id="chartOverlay" x="65" y="10" width="585" height="200"
+      fill="transparent" style="cursor:crosshair"
+      onmousemove="showChartPoint(event)"
+      onmouseleave="hideChartPoint()"/>
+  </svg>
+
+  <div id="chartTooltip"
+    style="display:none;position:absolute;top:5px;left:5px;
+    background:#181818;border:1px solid #22C55E;border-radius:8px;
+    padding:9px 12px;color:white;font-size:12px;pointer-events:none;
+    z-index:5;">
+  </div>
+</div>
+
+
+</section>
             <section class="page" id="deals">
                 <h2 class="section-title">Сделки</h2>
-                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <span class="demo-label">@fortpay_support</span>
                 <div class="info-panel">
                     <h3>Управление сделками</h3>
                     <p class="muted" style="margin-top:10px">
@@ -625,7 +851,7 @@ button {
 
             <section class="page" id="payouts">
                 <h2 class="section-title">Выплаты</h2>
-                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <span class="demo-label">@fortpay_support</span>
                 <div class="info-panel">
                     <h3>Управление выплатами</h3>
                     <p class="muted" style="margin-top:10px">
@@ -639,7 +865,7 @@ button {
 
             <section class="page" id="qr">
                 <h2 class="section-title">QR Pay</h2>
-                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <span class="demo-label">@fortpay_support</span>
                 <div class="info-panel">
                     <h3>Оплата по QR-коду</h3>
                     <p class="muted" style="margin-top:10px">
@@ -653,7 +879,7 @@ button {
 
             <section class="page" id="p2p">
                 <h2 class="section-title">P2P-трейдинг</h2>
-                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <span class="demo-label">@fortpay_support</span>
                 <div class="info-panel">
                     <h3>Обмен USDT</h3>
                     <p class="muted" style="margin-top:10px">
@@ -667,7 +893,7 @@ button {
 
             <section class="page" id="history">
                 <h2 class="section-title">История транзакций</h2>
-                <span class="demo-label">ДЕМО-РЕЖИМ</span>
+                <span class="demo-label">@fortpay_support</span>
                 <div class="info-panel">
                     <p class="muted">Операций пока нет.</p>
                 </div>
@@ -734,7 +960,63 @@ button {
     </div>
 </div>
 
+<div class="modal" id="withdrawModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10000;align-items:center;justify-content:center;padding:20px;">
+    <div class="modal-box">
+        <h3>Вывод средств</h3>
+
+        <p style="color:#999;margin-top:12px">Сеть вывода</p>
+        <h3 style="color:#4ade80;margin-top:6px">USDT TRC20</h3>
+
+        <label style="display:block;color:#aaa;margin-top:20px;font-size:13px">
+            Сумма вывода (USDT)
+        </label>
+        <input id="withdrawAmount" type="number" min="0" step="0.01"
+            placeholder="Введите сумму"
+            style="width:100%;padding:13px;margin-top:8px;background:#222;color:white;border:1px solid #444;border-radius:8px;">
+
+        <label style="display:block;color:#aaa;margin-top:16px;font-size:13px">
+            Адрес получения
+        </label>
+        <input id="withdrawAddress" type="text"
+            placeholder="Введите адрес кошелька"
+            style="width:100%;padding:13px;margin-top:8px;background:#222;color:white;border:1px solid #444;border-radius:8px;">
+
+        <button onclick="submitWithdraw()" style="width:100%;background:#16A34A;color:white;border:0;border-radius:9px;padding:14px;margin-top:20px;font-weight:bold;cursor:pointer;">
+            Продолжить
+        </button>
+
+        <button onclick="closeWithdraw()" style="width:100%;background:#252525;color:#ccc;border:1px solid #444;border-radius:9px;padding:13px;margin-top:10px;cursor:pointer;">
+            Закрыть
+        </button>
+
+       
+        </p>
+    </div>
+</div>
+
 <script>
+
+function openWithdraw() {
+    document.getElementById("withdrawModal").style.display = "flex";
+}
+
+function closeWithdraw() {
+    document.getElementById("withdrawModal").style.display = "none";
+}
+
+function submitWithdraw() {
+    const amount = Number(document.getElementById("withdrawAmount").value);
+    const address = document.getElementById("withdrawAddress").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0 || !address) {
+        alert("Введите корректную сумму и адрес кошелька.");
+        return;
+    }
+
+    alert("Демонстрационная заявка на вывод создана. Реальный перевод не выполнялся.");
+
+    closeWithdraw();
+}
 
 function openDeposit() {
     document.getElementById("depositModal").style.display = "flex";
@@ -765,7 +1047,17 @@ function openPage(page) {
         el.classList.remove("active");
     });
 
-    const target = page === "home" ? "home" : "depositRequired";
+    let target;
+
+  	if (page === "home") {
+    		target = "home";
+	} else if (page === "referrals") {
+    		target = "referrals";
+	} else if (page === "analytics") {
+    		target = "analytics";
+	} else {
+    		target = "depositRequired";
+	}
 
     document.getElementById(target).classList.add("active");
 
@@ -774,16 +1066,19 @@ function openPage(page) {
     );
 
     if (nav) nav.classList.add("active");
+	if (page === "analytics") {
+    const firstButton = document.querySelector(
+        '#analytics .period-btn'
+    );
+
+    if (firstButton) {
+        changePeriod("24h", firstButton);
+    }
 }
-
-
+}
 document.querySelectorAll(".nav").forEach(item => {
     item.addEventListener("click", () => {
-        if (item.dataset.page === "home") {
-            openPage("home");
-        } else {
-            openDeposit();
-        }
+        openPage(item.dataset.page);
     });
 });
 
@@ -824,8 +1119,137 @@ async function checkTelegramLogin() {
     }
 }
 
-checkTelegramLogin();
-</script>
+if (location.protocol === "file:") {
+    document.getElementById("auth").style.display = "none";
+    document.getElementById("app").style.display = "block";
+} else {
+    checkTelegramLogin();
+}
 
+const chartData = {
+    "24h": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "7d": [0, 0, 0, 0, 0, 0, 0],
+    "30d": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+};
+
+function changePeriod(period, button) {
+    activeChartPeriod = period;
+    const data = chartData[period];
+	const max = Math.max(...data, 1) * 1.2;
+	const axisMax = Math.max(...data) * 100;
+
+document.getElementById("axisTop").textContent =
+    "$" + Math.round(axisMax).toLocaleString("en-US");
+
+document.getElementById("axisMid1").textContent =
+    "$" + Math.round(axisMax * 2 / 3).toLocaleString("en-US");
+
+document.getElementById("axisMid2").textContent =
+    "$" + Math.round(axisMax / 3).toLocaleString("en-US");
+
+document.getElementById("axisBottom").textContent = "$0";
+    const points = data.map((value, index) => {
+        const x = 65 + index * (585 / (data.length - 1));
+	const y = 185 - (value / max) * 165;
+        return `${x},${y}`;
+    });
+
+    document.getElementById("chartLine")
+        .setAttribute("points", points.join(" "));
+
+    document.getElementById("chartArea")
+	.setAttribute("d", `M ${points[0]} L ${points.slice(1).join(" L ")} L 650,205 L 65,205 Z`);
+        const totals = {
+    "24h": "$0.00",
+    "7d": "$0.00",
+    "30d": "$0.00"
+    };
+
+    document.getElementById("chartTotal").textContent = totals[period];
+
+    document.getElementById("chartPeriod").textContent =
+        (period === "24h" ? "Последние 24 часа" :
+        period === "7d" ? "Последние 7 дней" :
+        "Последние 30 дней") + " · DEMO";
+
+    document.querySelectorAll(".period-btn").forEach(btn => {
+        btn.classList.remove("primary-btn");
+    });
+
+    button.classList.add("primary-btn");
+}
+
+let activeChartPeriod = "24h";
+
+function showChartPoint(event) {
+    const data = chartData[activeChartPeriod];
+    const overlay = document.getElementById("chartOverlay");
+	const wrap = document.getElementById("chartWrap");
+	const tooltip = document.getElementById("chartTooltip");
+	const rect = overlay.getBoundingClientRect();
+
+	const mouseX = event.clientX - rect.left;
+	const ratio = Math.max(0, Math.min(1, mouseX / rect.width));
+    const index = Math.round(ratio * (data.length - 1));
+
+    const value = data[index];
+    const max = Math.max(...data) * 1.2;
+    	const x = 65 + index * (585 / (data.length - 1));
+	const y = 185 - (value / max) * 165;
+
+    document.getElementById("chartHoverLine")
+        .setAttribute("x1", x);
+    document.getElementById("chartHoverLine")
+        .setAttribute("x2", x);
+
+    document.getElementById("chartHoverDot")
+        .setAttribute("cx", x);
+    document.getElementById("chartHoverDot")
+        .setAttribute("cy", y);
+
+    document.getElementById("chartHoverLine").setAttribute("opacity", "1");
+    document.getElementById("chartHoverDot").setAttribute("opacity", "1");
+
+    const date = new Date();
+    const pointsBack = data.length - 1 - index;
+
+    if (activeChartPeriod === "24h") {
+        date.setHours(date.getHours() - pointsBack * 24 / (data.length - 1));
+    } else {
+        const days = activeChartPeriod === "7d" ? 7 : 30;
+        date.setDate(date.getDate() - pointsBack * days / (data.length - 1));
+    }
+
+    const dateText = activeChartPeriod === "24h"
+        ? date.toLocaleString("ru-RU", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"})
+        : date.toLocaleDateString("ru-RU", {day:"2-digit", month:"short"});
+
+    tooltip.innerHTML =
+        "<strong>" + dateText + "</strong><br>" +
+        "Объём: <span style='color:#22C55E'>$" +
+        Math.round(value * 100).toLocaleString("en-US") +
+        "</span><br><small style='color:#999'>DEMO</small>";
+
+    tooltip.style.display = "block";
+    tooltip.style.left = Math.max(5, Math.min(mouseX, wrap.clientWidth - 150)) + "px";
+}
+
+function hideChartPoint() {
+    document.getElementById("chartTooltip").style.display = "none";
+    document.getElementById("chartHoverLine").setAttribute("opacity", "0");
+    document.getElementById("chartHoverDot").setAttribute("opacity", "0");
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const firstButton = document.querySelector(
+        '#analytics .period-btn'
+    );
+
+    if (firstButton) {
+        changePeriod("24h", firstButton);
+    }
+});
+</script>
 </body>
 </html>
